@@ -21,36 +21,40 @@ Platform analitik dan visualisasi data interaktif berbasis **Python, SQL (MySQL)
 1. **Classicmodels** (8 tabel): Analisis penjualan grosir (B2B) model replika kendaraan klasik — mencakup tren penjualan, margin laba kotor per lini produk, sebaran pasar geografis, ketepatan pengiriman, status pesanan, kinerja *sales representative*, dan valuasi stok.
 2. **Chinook** (11 tabel): Analisis toko ritel media musik digital — mencakup tren pendapatan, preferensi *genre*, artis & album terpopuler, sebaran geografis pelanggan, format media digital, dan karakteristik durasi trek.
 
+🎥 **Video Penjelasan / Demo:** Lihat [`link_video.txt`](link_video.txt)
+
 ---
 
 ## 🗂️ Struktur Folder
 
 ```text
-.
-├── README.md
+Proyek_Dashboard_Kelompok13/
+├── source_code/
+│   ├── .streamlit/
+│   │   └── config.toml
+│   ├── pages/
+│   │   ├── 1_Dashboard_Classicmodels.py
+│   │   ├── 2_Dashboard_Chinook.py
+│   │   └── 3_Tentang.py
+│   ├── queries/
+│   │   ├── classicmodels_queries.py
+│   │   └── chinook_queries.py
+│   ├── app.py
+│   ├── db_connection.py
+│   ├── ui_style.py
+│   ├── requirements.txt
+│   ├── .env
+│   ├── .env.example
+│   └── README.md
+├── database/
+│   ├── classicmodels.sql
+│   ├── chinook.sql
+│   └── petunjuk_import_database.md
+├── dokumentasi/
+│   └── Laporan_Proyek.pdf
 ├── run_dashboard.bat
-└── CLASSICMODELS_PROJECT UAS BDS - Copy (2)/
-    ├── database/
-    │   ├── classicmodels.sql
-    │   └── chinook.sql
-    ├── dokumentasi/
-    └── source_code/
-        ├── .streamlit/
-        │   └── config.toml
-        ├── pages/
-        │   ├── 1_Dashboard_Classicmodels.py
-        │   ├── 2_Dashboard_Chinook.py
-        │   └── 3_Tentang.py
-        ├── queries/
-        │   ├── classicmodels_queries.py
-        │   └── chinook_queries.py
-        ├── .env
-        ├── .env.example
-        ├── app.py
-        ├── db_connection.py
-        ├── README.md
-        ├── requirements.txt
-        └── ui_style.py
+├── README.md
+└── link_video.txt
 ```
 
 ---
@@ -67,13 +71,9 @@ Sebelum menjalankan aplikasi, pastikan perangkat sudah terpasang:
 ## 🚀 Cara Instalasi & Menjalankan Aplikasi
 
 ### 1. Import Basis Data ke MySQL
-1. Jalankan layanan **MySQL** (misalnya klik *Start* pada MySQL di XAMPP Control Panel).
-2. Buat dua database di phpMyAdmin / MySQL dengan nama:
-   - `classicmodels`
-   - `chinook`
-3. Import file SQL yang tersedia di folder `database/`:
-   - `database/classicmodels.sql` → ke database `classicmodels`
-   - `database/chinook.sql` → ke database `chinook`
+Ikuti panduan lengkap pada [`database/petunjuk_import_database.md`](database/petunjuk_import_database.md) untuk meng-import:
+- `database/classicmodels.sql` → ke database `classicmodels`
+- `database/chinook.sql` → ke database `chinook`
 
 ### 2. Konfigurasi Koneksi Database (`.env`)
 Buka file `source_code/.env` (atau salin dari `source_code/.env.example`) dan sesuaikan dengan konfigurasi MySQL lokal Anda:
@@ -90,19 +90,19 @@ DB_CHINOOK=chinook
 ### 3. Wajib Install Library Python (Pengganti Folder `venv`)
 Folder `venv` sengaja tidak disertakan agar ukuran arsip ringan dan portabel lintas perangkat. **Sebelum menjalankan `run_dashboard.bat` atau `streamlit run app.py`, wajib meng-install seluruh library dari `requirements.txt` terlebih dahulu.**
 
-Buka Terminal / Command Prompt di folder utama proyek (lokasi file `run_dashboard.bat`), lalu pilih salah satu cara berikut:
+Buka Terminal / Command Prompt di folder utama proyek, lalu pilih salah satu cara berikut:
 
 - **Cara A (Langsung ke Python Utama — Paling Mudah):**
   ```bash
-  python -m pip install -r "CLASSICMODELS_PROJECT UAS BDS - Copy (2)\source_code\requirements.txt"
+  python -m pip install -r source_code/requirements.txt
   ```
 - **Cara B (Menggunakan Virtual Environment `.venv` — Disarankan):**
   ```bash
   python -m venv .venv
-  .venv\Scripts\python.exe -m pip install -r "CLASSICMODELS_PROJECT UAS BDS - Copy (2)\source_code\requirements.txt"
+  .venv\Scripts\python.exe -m pip install -r source_code/requirements.txt
   ```
 
-Daftar library yang dibutuhkan (`requirements.txt`):
+Daftar library yang dibutuhkan (`source_code/requirements.txt`):
 - `streamlit>=1.32.0`
 - `sqlalchemy>=2.0.0`
 - `pymysql>=1.1.0`
@@ -116,7 +116,7 @@ Setelah seluruh library di langkah 3 selesai terpasang, jalankan aplikasi dengan
 - **Cara 1 (Cepat - Windows):** Klik 2x file `run_dashboard.bat`.
 - **Cara 2 (Manual via Terminal):**
   ```bash
-  cd "CLASSICMODELS_PROJECT UAS BDS - Copy (2)\source_code"
+  cd source_code
   python -m streamlit run app.py
   ```
 
@@ -134,7 +134,7 @@ Jika saat membuka halaman dashboard muncul error seperti:
 Artinya library tersebut belum terpasang pada interpreter Python yang digunakan untuk menjalankan Streamlit. Jalankan perintah berikut di Terminal / Command Prompt dari folder utama proyek, lalu tutup dan jalankan ulang `run_dashboard.bat`:
 
 ```bash
-python -m pip install -r "CLASSICMODELS_PROJECT UAS BDS - Copy (2)\source_code\requirements.txt"
+python -m pip install -r source_code/requirements.txt
 ```
 
 Atau install langsung secara manual:
